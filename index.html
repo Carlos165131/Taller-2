@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Aurora · Infografía BD · Equipo CMD</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4fa 0%, #d9e4f0 100%);
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .infografia {
+            max-width: 1300px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* CABECERA llamativa */
+        .header {
+            background: linear-gradient(135deg, #0b2b4f, #1e4b6e, #2a6f8d);
+            color: white;
+            padding: 2rem 2.5rem;
+            border-radius: 2.5rem 2.5rem 1rem 1rem;
+            box-shadow: 0 20px 30px -10px rgba(0,40,70,0.5);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #ffd966;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            text-shadow: 4px 4px 0 #0a3144;
+        }
+
+        .header h1 i {
+            color: #ffd966;
+            margin-right: 15px;
+        }
+
+        .header .badge {
+            background: #f9b81b;
+            color: #0b2b4f;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: inset -2px -2px 0 #a05f10;
+        }
+
+        /* TARJETAS DE 2-3 columnas */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(3px);
+            border-radius: 2rem 1rem 2rem 1rem;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 10px 12px 0 rgba(0, 20, 30, 0.2), 0 8px 15px rgba(0,0,0,0.1);
+            border-left: 10px solid;
+            transition: transform 0.15s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .card h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px dashed currentColor;
+            padding-bottom: 0.6rem;
+        }
+
+        .card h2 i {
+            font-size: 2rem;
+        }
+
+        .card.entidades { border-color: #1e5f74; background: #e2f0f9; }
+        .card.relaciones { border-color: #b6572a; background: #fee7d8; }
+        .card.requerimientos { border-color: #2b7a4b; background: #def7e8; }
+        .card.script { border-color: #7d4b9a; background: #f0e5fc; }
+        .card.modelo { border-color: #c37e1f; background: #fff1d2; }
+        .card.decisiones { border-color: #b13e5c; background: #ffe2e9; }
+
+        /* lista de atributos */
+        .attr-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .entidad-item {
+            background: white;
+            border-radius: 20px;
+            padding: 0.8rem 1.2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-left: 6px solid;
+            font-size: 0.95rem;
+        }
+
+        .entidad-item strong {
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 5px;
+            color: #0b2b4f;
+        }
+
+        .entidad-item .attrs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 15px;
+            margin-top: 5px;
+            color: #1f3a4b;
+        }
+
+        .entidad-item .attrs span {
+            background: #eef4fe;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .badge-pk {
+            background: #ffd966;
+            color: #1d1d1d;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-left: 6px;
+        }
+
+        /* tabla de relaciones simple */
+        .rel-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            border: 2px solid #f2b279;
+        }
+
+        .rel-item i {
+            font-size: 1.8rem;
+            color: #c06b2a;
+        }
+
+        .cardinal {
+            font-size: 1.3rem;
+            background: #2e6279;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin-left: auto;
+        }
+
+        /* fragmento de código */
+        .sql-block {
+            background: #1e2b3a;
+            color: #b7e4fa;
+            padding: 1.2rem;
+            border-radius: 20px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border: 4px solid #a274c9;
+            max-height: 240px;
+        }
+
+        .requ-item {
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .requ-item i.fa-check-circle {
+            color: #09814e;
+            font-size: 1.4rem;
+        }
+
+        .link-github {
+            background: #0d1117;
+            color: white;
+            padding: 1rem;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .link-github a {
+            color: #f0c45a;
+            text-decoration: none;
+        }
+
+        .footer {
+            background: #122c3b;
+            color: #eee;
+            border-radius: 1rem 1rem 3rem 3rem;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .footer .integrantes {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .img-modelo {
+            background: #c6e2f5;
+            border-radius: 30px;
+            padding: 1rem;
+            font-weight: 600;
+            text-align: center;
+            border: 4px solid #f2b657;
+        }
+
+        .img-modelo i {
+            font-size: 5rem;
+            color: #1e4b6e;
+        }
+
+        /* derechos de autor */
+        .copyright {
+            background: #2a1e3a;
+            color: #ffd966;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 2px solid #f6b83d;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="infografia">
+
+    <!-- HEADER dinámico con autores -->
+    <div class="header">
+        <div>
+            <h1><i class="fas fa-hotel"></i> HOTEL AURORA <span style="font-size: 1.8rem;">✦ modelado BD</span></h1>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-top: 10px;"><i class="fas fa-database"></i> conceptual → físico · SQL Server · COMANDO CMD</p>
+        </div>
+        <div class="badge">
+            <i class="fas fa-calendar-alt"></i> CUSCO 2026
+        </div>
+    </div>
+
+    <!-- TARJETA DE CRÉDITOS DESTACADA (integrantes que realizaron el PDF) -->
+    <div style="background: linear-gradient(145deg, #fcf0d5, #fbdd9f); border-radius: 60px; padding: 1.5rem 2.5rem; border: 5px solid #c57c1e; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; box-shadow: 0 8px 0 #7b4f1a;">
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <span style="background:#0b2b4f; color:white; border-radius: 40px; padding:0.6rem 1.8rem; font-weight:700;"><i class="fas fa-pen-fancy"></i> Autores PDF original</span>
+            <span style="background:#1e5f74; color:white; border-radius: 40px; padding:0.6rem 1.5rem;"><i class="fas fa-user-graduate"></i> Achahui Zans Sebastian Cristóbal (100%)</span>
+            <span style="background:#b6572a; color:white; border-radius: 40px; padding:0.6rem 1.5rem;"><i class="fas fa-user-graduate"></i> Chuquitapa Flores Kefren Darly (100%)</span>
+            <span style="background:#7d4b9a; color:white; border-radius: 40px; padding:0.6rem 1.5rem;"><i class="fas fa-user-graduate"></i> Callo Gastañaga Carlos Eduardo (100%)</span>
+            <span style="background:#b13e5c; color:white; border-radius: 40px; padding:0.6rem 1.5rem;"><i class="fas fa-user-slash"></i> Portugal Castillo Olger (0% dispensado)</span>
+        </div>
+        <i class="fas fa-file-pdf" style="font-size:3rem; color:#982c2c; filter: drop-shadow(2px 4px 0 #441212);"></i>
+    </div>
+
+    <!-- 3 tarjetas SUPERIORES: requerimientos + entidades + relaciones -->
+    <div class="grid-3">
+        <!-- REQUERIMIENTOS (pag 4-5) -->
+        <div class="card requerimientos">
+            <h2><i class="fas fa-clipboard-list" style="color:#2b7a4b;"></i> Requerimientos</h2>
+            <div style="max-height: 300px; overflow-y: auto; padding-right: 5px;">
+                <div class="requ-item"><i class="fas fa-check-circle"></i> <strong>Huésped:</strong> nombre, doc único, tel, correo. Múltiples reservas.</div>
+                <div class="requ-item"><i class="fas fa-check-circle"></i> <strong>Habitación:</strong> nro, tipo, precio, estado (disponible/ocupada/mant).</div>
+                <div class="requ-item"><i class="fas fa-check-circle"></i> <strong>Reserva:</strong> fechas (check_out > check_in) + huésped + habitación.</div>
+                <div class="requ-item"><i class="fas fa-check-circle"></i> <strong>Servicios:</strong> nombre, descripción, costo. Ej: desayuno, spa.</div>
+                <div class="requ-item"><i class="fas fa-check-circle"></i> <strong>Consumos:</strong> cantidad · subtotal = cantidad * precio_unit.</div>
+                <div class="requ-item"><i class="fas fa-check-circle"></i> <strong>Factura:</strong> única por reserva, total (habitación×noches + consumos).</div>
+                <div class="requ-item"><i class="fas fa-search"></i> <strong>Consultas:</strong> reservas activas, consumos por reserva, factura, habitaciones libres.</div>
+            </div>
+        </div>
+
+        <!-- ENTIDADES Y ATRIBUTOS (pag 6) -->
+        <div class="card entidades">
+            <h2><i class="fas fa-cubes"></i> 6 entidades + atributos</h2>
+            <div class="attr-list">
+                <div class="entidad-item" style="border-left-color: #0e4b6e;">
+                    <strong>HUESPED <span class="badge-pk">PK id_huesped</span></strong>
+                    <div class="attrs"><span>nombre</span><span>documento UQ</span><span>telefono</span><span>correo</span></div>
+                </div>
+                <div class="entidad-item" style="border-left-color: #c9822b;">
+                    <strong>HABITACION <span class="badge-pk">PK id_habitacion</span></strong>
+                    <div class="attrs"><span>numero UQ</span><span>tipo</span><span>precio</span><span>estado</span></div>
+                </div>
+                <div class="entidad-item" style="border-left-color: #ab3e83;">
+                    <strong>RESERVA <span class="badge-pk">PK id_reserva</span></strong>
+                    <div class="attrs"><span>fecha_reserva</span><span>check_in</span><span>check_out</span><span>id_huesped(FK)</span><span>id_habitacion(FK)</span></div>
+                </div>
+                <div class="entidad-item" style="border-left-color: #479e5b;">
+                    <strong>SERVICIO <span class="badge-pk">PK id_servicio</span></strong>
+                    <div class="attrs"><span>nombre</span><span>descripcion</span><span>costo</span></div>
+                </div>
+                <div class="entidad-item" style="border-left-color: #d17d2c;">
+                    <strong>CONSUMO_SERVICIO <span class="badge-pk">PK id_consumo</span></strong>
+                    <div class="attrs"><span>id_reserva(FK)</span><span>id_servicio(FK)</span><span>cantidad</span><span>precio_unit</span><span>subtotal (calculado)</span></div>
+                </div>
+                <div class="entidad-item" style="border-left-color: #c02b4b;">
+                    <strong>FACTURA <span class="badge-pk">PK id_factura</span></strong>
+                    <div class="attrs"><span>fecha</span><span>total</span><span>id_reserva(FK) UNIQUE</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RELACIONES Y CARDINALIDADES (pag 7) -->
+        <div class="card relaciones">
+            <h2><i class="fas fa-link"></i> Relaciones 1:1 · 1:N</h2>
+            <div class="rel-item"><i class="fas fa-user-friends"></i> realiza <span class="cardinal">1 : N</span> <strong>HUESPED → RESERVA</strong></div>
+            <div class="rel-item"><i class="fas fa-bed"></i> asignada a <span class="cardinal">1 : N</span> <strong>HABITACION → RESERVA</strong></div>
+            <div class="rel-item"><i class="fas fa-receipt"></i> genera <span class="cardinal">1 : N</span> <strong>RESERVA → CONSUMO</strong></div>
+            <div class="rel-item"><i class="fas fa-concierge-bell"></i> incluido en <span class="cardinal">1 : N</span> <strong>SERVICIO → CONSUMO</strong></div>
+            <div class="rel-item"><i class="fas fa-file-invoice-dollar"></i> emite <span class="cardinal">1 : 1</span> <strong>RESERVA → FACTURA</strong> (UNIQUE)</div>
+            <p style="margin-top: 0.5rem; background: #f9c39f; padding: 8px; border-radius: 20px;"><i class="fas fa-star"></i> estrella: reserva conecta huésped, habitación, consumos y factura.</p>
+        </div>
+    </div>
+
+    <!-- SEGUNDA FILA: script + modelo grafico + decisiones diseño -->
+    <div class="grid-3">
+        <!-- SCRIPT DDL (pag 10-13) fragmento -->
+        <div class="card script">
+            <h2><i class="fas fa-code"></i> Script SQL Server</h2>
+            <div class="sql-block">
+                CREATE DATABASE HotelAurora COLLATE Modern_Spanish_CI_AS;<br>
+                GO <br>
+                CREATE TABLE Huesped ( id_huesped INT IDENTITY PRIMARY KEY, nombre VARCHAR(100) NOT NULL, documento VARCHAR(20) UNIQUE NOT NULL ... );<br>
+                CREATE TABLE Habitacion ( id_habitacion INT IDENTITY PRIMARY KEY, numero VARCHAR(10) UNIQUE, tipo VARCHAR(40), precio DECIMAL(10,2) CHECK (precio>0), estado VARCHAR(20) DEFAULT 'DISPONIBLE' CHECK (estado IN ('DISPONIBLE','OCUPADA','MANTENIMIENTO')) );<br>
+                CREATE TABLE Reserva ( check_out > check_in, fk_huesped, fk_habitacion);<br>
+                CREATE TABLE ConsumoServicio ( cantidad, precio_unit, subtotal AS (cantidad * precio_unit) PERSISTED, chk_cantidad>0 );<br>
+                CREATE TABLE Factura ( id_reserva INT UNIQUE, total DECIMAL(12,2) CHECK (total>=0) ); <br>
+                -- Datos de prueba insertados (Carlos, Elena, etc.)
+            </div>
+            <p style="margin-top: 8px;"><i class="fas fa-link"></i> <strong>Repositorio:</strong> <a href="#" style="color:#7d4b9a;">github.com/Carlos165131/Taller-2.git</a></p>
+        </div>
+
+        <!-- MODELO ENTIDAD-RELACION (DER) visual -->
+        <div class="card modelo">
+            <h2><i class="fas fa-project-diagram"></i> DER estrella</h2>
+            <div class="img-modelo">
+                <i class="fas fa-share-alt"></i>
+                <div style="display: flex; justify-content: center; gap: 30px; margin: 10px 0; flex-wrap: wrap;">
+                    <div><span style="background:#0b2b4f; color:white; padding:6px 12px; border-radius: 30px;">HUESPED</span> 1——⚫</div>
+                    <div>⚫——<span style="background:#b6572a; color:white; padding:6px 12px;">RESERVA</span>——⚫</div>
+                    <div>⚫——<span style="background:#1e5f74; color:white;">HABITACION</span></div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 40px;">
+                    <span style="background:#7d4b9a; color:white; padding:6px;">CONSUMO</span>
+                    <span style="background:#c37e1f; color:white; padding:6px;">SERVICIO</span>
+                    <span style="background:#b13e5c; color:white; padding:6px;">FACTURA</span>
+                </div>
+                <p style="margin-top: 10px;">🔷 maestras · 🔶 transaccional · 🟡 derivadas</p>
+                <p><i class="fas fa-palette"></i> LucidChart: <a href="#">enlace pag 17</a> (aportado por el equipo)</p>
+            </div>
+        </div>
+
+        <!-- DECISIONES DE DISEÑO (pag 14-15) -->
+        <div class="card decisiones">
+            <h2><i class="fas fa-lightbulb"></i> Decisiones clave</h2>
+            <ul style="list-style-type: none; line-height: 2;">
+                <li><i class="fas fa-calculator" style="color:#b13e5c;"></i> <strong>subtotal PERSISTED</strong> = cantidad * precio_unit (sin subconsulta, valor histórico).</li>
+                <li><i class="fas fa-key" style="color:#b13e5c;"></i> <strong>UNIQUE</strong> en Factura.id_reserva → garantiza 1:1 con reserva.</li>
+                <li><i class="fas fa-calendar-check" style="color:#b13e5c;"></i> <strong>CHECK (check_out > check_in)</strong> consistencia de fechas.</li>
+                <li><i class="fas fa-toggle-on" style="color:#b13e5c;"></i> Estado habitación: CHECK ('DISPONIBLE','OCUPADA','MANTENIMIENTO')</li>
+                <li><i class="fas fa-database"></i> Precio_unit en consumo para preservar costo histórico.</li>
+            </ul>
+            <p style="background: #fdffb8; border-radius: 20px; padding: 10px;">✅ integridad referencial + restricciones a nivel motor.</p>
+        </div>
+    </div>
+
+    <!-- fila extra: CONSULTAS ESENCIALES + DATOS PRUEBA + PIE -->
+    <div class="grid-2">
+        <!-- consultas negocio (pag 5) -->
+        <div class="card" style="border-color: #3196a3; background: #daf2f5;">
+            <h2><i class="fas fa-question-circle"></i> Consultas esenciales</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div><i class="fas fa-list"></i> Reservas activas (huésped, habitación)</div>
+                <div><i class="fas fa-utensils"></i> Consumos por reserva + subtotales</div>
+                <div><i class="fas fa-file-invoice"></i> Factura detallada por reserva</div>
+                <div><i class="fas fa-calendar-alt"></i> Habitaciones disponibles (rango fechas)</div>
+            </div>
+            <p style="margin-top: 15px;"><i class="fas fa-dumbbell"></i> servicios: desayuno, room service, masajes, estacionamiento.</p>
+        </div>
+
+        <!-- datos de prueba / integrantes -->
+        <div class="card" style="border-color: #a45d2e; background: #fce2cf;">
+            <h2><i class="fas fa-flask"></i> Datos de prueba</h2>
+            <p><strong>Huéspedes:</strong> Carlos Ramirez (doc 45678901), Elena Morales, James Smith.<br>
+            <strong>Habitaciones:</strong> 101 indiv (120), 201 doble (180), 301 suite (350).<br>
+            <strong>Reservas:</strong> Carlos (15-18 mar) hab101 · Elena (16-20 mar) hab201.<br>
+            <strong>Consumos:</strong> Carlos: 3 desayunos, 1 masaje; Elena: 4 desayunos, 2 room service.<br>
+            <strong>Facturas:</strong> reserva1 S/585, reserva2 S/800.</p>
+            <div class="integrantes" style="margin-top: 10px; background: #ffedc9; padding: 8px; border-radius: 50px;">
+                <i class="fas fa-users"></i> COMANDO CMD: Achahui (100%), Chuquitapa (100%), Callo (100%), Portugal (dispensó)
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER con referencias y enlaces (ahora con derechos de autor explícitos) -->
+    <div class="footer">
+        <div>
+            <i class="fas fa-book-open"></i> Referencias: Date, Elmasri, Chen, Microsoft Docs.<br>
+            <i class="fas fa-laptop"></i> Lucidchart: equipo CMD · Infografía 2026
+        </div>
+        <div style="text-align: right;">
+            <i class="fab fa-github"></i> <a href="#" style="color: #f9b81b;">github.com/Carlos165131/Taller-2.git</a><br>
+            <span style="font-size: 0.8rem;">DOCENTE: Ing. Hugo Espetia Huamanga</span>
+        </div>
+    </div>
+
+    <!-- DERECHOS DE AUTOR Y LICENCIA (nuevo) -->
+    <div class="copyright">
+        <i class="fas fa-copyright fa-2x"></i>
+        <span><strong>Derechos de autor © 2026 · Equipo COMANDO CMD</strong> (Achahui, Chuquitapa, Callo). Universidad Andina del Cusco. Esta infografía se basa en el PDF original del Taller N°4, todos los créditos a sus autores. Prohibida la reproducción sin atribución.</span>
+    </div>
+
+    <!-- nota de colores llamativos y conclusión rápida -->
+    <div style="background: #fbedb0; padding: 1rem 2rem; border-radius: 80px; text-align: center; font-weight: 500; border: 4px solid #fa9e2c;">
+        <i class="fas fa-medal" style="color:#b84a2c;"></i> Conclusión: modelo estrella centrado en RESERVA · cardinalidades bien definidas · restricciones SQL robustas · aprendizaje práctico
+    </div>
+
+</div>
+</body>
+</html>
